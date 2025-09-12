@@ -133,7 +133,7 @@
         });
         const data = await res.json();
         const nodes = chat.querySelectorAll('.bot');
-        nodes[nodes.length-1].textContent = 'AL-NUMANI: ' + (data.reply||data.error||'لا يوجد رد');
+        nodes[nodes.length-1].textContent = '' + (data.reply||data.error||'لا يوجد رد');
       }catch(e){
         const nodes = chat.querySelectorAll('.bot');
         nodes[nodes.length-1].textContent = 'المساعد: حدث خطأ في الاتصال';
