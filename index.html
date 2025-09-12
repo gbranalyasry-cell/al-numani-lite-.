@@ -104,7 +104,7 @@
       <button id="send">إرسال</button>
     </div>
     <footer>
-      : <span id="mode">OFFLINE DEMO</span> · الذكاء الاصطناعي اليمني المطور لخدمتك.
+      الوضع: <span id="mode">OFFLINE DEMO</span> · الذكاء الاصطناعي اليمني المطور لخدمتك.
     </footer>
   </div>
 
@@ -113,6 +113,7 @@
     const msg = document.getElementById('msg');
     const send = document.getElementById('send');
     const modeEl = document.getElementById('mode');
+
     async function append(kind, text){
       const d=document.createElement('div');
       d.className='msg '+kind;
@@ -120,6 +121,7 @@
       chat.appendChild(d);
       chat.scrollTop=chat.scrollHeight;
     }
+
     async function ask(text){
       append('user', 'أنت: '+text);
       append('bot','...جاري الرد');
@@ -131,21 +133,24 @@
         });
         const data = await res.json();
         const nodes = chat.querySelectorAll('.bot');
-        nodes[nodes.length-1].textContent = 'YAI: ' + (data.reply||data.error||'لا يوجد رد');
+        nodes[nodes.length-1].textContent = 'AL-NUMANI: ' + (data.reply||data.error||'لا يوجد رد');
       }catch(e){
         const nodes = chat.querySelectorAll('.bot');
         nodes[nodes.length-1].textContent = 'المساعد: حدث خطأ في الاتصال';
       }
     }
+
     send.addEventListener('click',()=>{
       const v=msg.value.trim();
       if(!v) return;
       ask(v);
       msg.value='';
     });
+
     msg.addEventListener('keyup',(e)=>{
       if(e.key==='Enter') send.click();
     });
+
     fetch('/api/ping').then(r=>r.json().then(d=>{
       if(d.mode==='ONLINE') modeEl.textContent='ONLINE';
       else modeEl.textContent='OFFLINE DEMO';
